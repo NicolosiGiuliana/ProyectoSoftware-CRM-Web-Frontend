@@ -1,0 +1,276 @@
+<!DOCTYPE html>   
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing CRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../images/logo_transparente.png">
+    <link rel="stylesheet" href="../css/allViews/base.css">
+    <link rel="stylesheet" href="../css/eachView/search.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> 
+</head>
+<body>
+    <header id="home">
+        <img src="../images/logo_transparente.png" alt="Logo">
+        <h1 class="marketing-crm">Marketing CRM</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="search.html">My Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="header-section">
+        <h2 class="my-projects-title">My Projects</h2>
+        <button class="new-button" id="createProject">+ Create Project</button>
+    </div>
+    <div class="gradient-line"></div>
+    <div class="filters">
+        <div class="filter project-name-filter">
+          <label for="name">Project Name:</label>
+          <input type="text" id="projectNameInput" name="projectName" placeholder="Enter Project Name">
+          <p class="instructions">Enter a Project name</p>
+        </div>
+      
+        <div class="filter">
+          <label for="nameCampaign">Campaign Type:</label>
+          <select id="campaignTypeSelect" name="campaignType">
+            <option value="">Select a Campaign Type</option>
+          </select>
+          <p class="instructions">Click the box to select a Campaign Type</p>
+        </div>
+      
+        <div class="filter client-name-filter">
+          <label for="nameClient">Client:</label>
+          <select id="clientSelect" name="client">
+            <option value="">Select a Client</option>
+          </select>
+          <p class="instructions">Click the box to select a Client</p>
+        </div>
+      
+        <div class="filter-size-container">
+          <div class="filter">
+            <label for="size">Size:</label>
+            <input type="number" id="size" name="size" placeholder="Enter a Size">
+            <p class="instructions">Enter a size</p>
+        </div>
+
+        <button id="clean-filters-button" class="clean-filters-button">Clear Filters</button>
+      
+        <button id="search-button"  class="search-button">
+            <img src="../images/icons/busqueda.png" alt="search"class="icon">
+        </button>
+      </div>
+    </div>
+    <div class="gradient-line"></div>  
+
+      <!--Form para crear proyecto-->
+    <div id="createProjectContainer" class="hidden">
+      <div class="header">
+          Create a Project
+      </div>
+        <form id="createProjectForm">
+          <div class="form-row single-row">
+            <label for="name" class="center-label">Project Name</label>
+            <input type="text" id="name" name="projectName" class="projectname-input" placeholder="Enter a Project name">
+          </div>
+
+          <div class="form-row double-row">
+            <div class="form-group">
+              <label for="campaignTypeSelect">Campaign Type</label>
+              <select id="campaignTypeSelectForm" class="create" name="campaignType">
+                <option value="">Select a Campaign Type</option>
+              </select>
+              <p class="instruction-size">Click the box to select a Campaign Type</p>
+            </div>
+            <div class="form-group">
+              <label for="client">Client</label>
+              <select id="clientSelectForm" class="create" name="client">
+                <option value="">Select a Client</option>
+              </select>
+              <p class="instruction-size">Click the box to select a Client</p>
+            </div>
+          </div>
+      
+          <div class="form-row double-row">
+            <div class="form-group">
+              <label for="startDate">Start Date</label>
+              <input type="date" id="startDate" class="create" name="startDate">
+            </div>
+            <div class="form-group">
+              <label for="endDate">End Date</label>
+              <input type="date" id="endDate" class="create" name="endDate">
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <div class="button-container2">
+              <button type="submit" id="createProjectButton" class="createProjectButton">Create Project</button>
+              <button type="button" id="cancelButton" class="close">Cancel</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div id="overlay" class="hidden"></div>   
+
+      <!-- Cards de proyectos -->
+      <div id="projectsContainer" class="projects-container"></div>      
+      
+      <!-- Modal para mostrar cliente -->
+      <div id="clientModal" class="modal">
+          <div class="modal-content-client">
+           <h2>Client Information</h2>
+            <div id="clientInfoContent" class="modal-box"></div>
+            <div class="button-container2">
+              <button id="closeClientsInfoBtn" class="close">Close</button>
+            </div>
+          </div>
+      </div>
+
+      <!-- Modal para mostrar y editar tareas -->
+      <div id="tasksModal" class="modal">
+        <div class="modal-content">
+          <h2>Tasks for Project</h2>
+            <div id="taskFilters" class="button-row">
+              <button class="filter-btn active" data-status-id="all">All</button>
+              <button class="filter-btn" data-status-id="1">Pending</button>
+              <button class="filter-btn" data-status-id="2">In Progress</button>
+              <button class="filter-btn" data-status-id="3">Blocked</button>
+              <button class="filter-btn" data-status-id="4">Done</button>
+              <button class="filter-btn" data-status-id="5">Cancel</button>
+            </div>
+            <div id="taskDetails"></div>
+            <div class="button-container2">
+              <button id="saveTaskChanges" class="hidden">Save Changes</button>
+              <button id="closeTasksInfoBtn" class="close">Close</button>
+            </div>
+        </div>
+      </div>
+
+      <!-- Modal para mostrar interacciones -->
+      <div id="interactionsModal" class="modal">
+          <div class="modal-content-interactions">
+            <h2>Interactions for Project</h2>
+            <div id="interactionDetails" class="interaction-container"></div>
+              <div class="button-container2">
+                <button id="closeInteractionsInfoBtn" class="close">Close</button>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <!-- Modal para crear tareas -->
+      <div id="createTaskModal" class="modal">
+        <div class="modal-content">
+            <h2>Create Task</h2>
+            <form class="form" id="createTaskForm" >
+                <input type="hidden" id="projectIdInput" name="projectId">
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="taskName">Task Name:</label>
+                    <input type="text" id="taskName2" name="taskName" class="task-form-select" placeholder="Enter a Task Name"  />
+                  </div>
+                  <div class="form-group">
+                    <label for="dueDate">Due Date:</label>
+                    <input type="date" id="dueDate2" name="dueDate"  class="task-form-select" placeholder="Enter a Due Date" />
+                  </div>
+                </div>
+                
+              <div class="form-row">
+                  <div class="form-group">
+                    <label for="assignedToSelect">Assigned To:</label>
+                    <select id="assignedToSelect2" class="task-form-select" name="assignedTo" >
+                        <option value="">Select an User</option>
+                    </select>
+                  <p class="instructions">Click the box to select an User</p>
+               </div>
+                    
+              <div class="form-group">
+                  <label for="statusSelect">Status:</label>
+                  <select id="statusSelect2" class="task-form-select" name="status" >
+                      <option value="">Select a Task Status</option>
+                  </select>
+                    <p class="instructions">Click the box to select a Status</p>
+                </div>
+              </div>
+              <div class="button-container2">
+                  <button type="submit" id="createTaskBtn" class="createTaskBtn">Create Task</button>
+                  <button id="closeTaskModalButton" type="button" class="close">Cancel</button>
+               </div>
+            </div>
+          </form>
+      </div>
+  </div>
+
+    <div id="logInteractionModal" class="modal">
+      <div class="modal-content">
+          <h2>Log Interaction</h2>
+            <form class="form" id="logInteractionForm">
+                  <input type="hidden" id="projectIdInput" name="projectId">
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="date">Date:</label>
+                      <input type="date"  class=".task-form-select" id="date" placeholder="Enter a Date">
+                    </div>
+                    <div class="form-group">
+                      <label for="interactionTypeSelect">Interaction type:</label>
+                      <select id="interactionTypeSelect"  class=".task-form-select">
+                        <option value="">Select an Interaction type</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="notes">Notes:</label>
+                    <textarea id="notes" placeholder="Enter notes here..." maxlength="5000"></textarea>
+                  </div>
+            
+                  <div class="button-container2">
+                    <button type="submit" id="logIntButton" class="logIntButton">Log Interaction</button>
+                    <button id="closeLogModalButton" type="button" class="close">Cancel</button>
+                  </div>
+          </form>
+       </div>
+    </div>
+
+    <div id="paginationContainer" class="pagination-container">
+      <button id="prevPageBtn" title="No more projects" disabled>Previous</button>
+      <span id="currentPage">Page 1</span>
+      <button id="nextPageBtn" title="No more projects" disabled>Next</button>
+    </div>
+    
+    <div class="gradient-line"></div>
+    <footer id="contact">
+        <div class="logo-container">
+            <h1>Marketing CRM</h1>
+            <img src="../images/logo_transparente.png" alt="Logo">
+        </div>
+        <!-- Columna 2: Contact Us -->
+        <div class="contact-info">
+            <h3>Contact Us</h3>
+            <p>Email: info@example.com</p>
+            <p>Address: 123 Marketing St, City, Country</p>
+            <p>Phone: (123) 456-7890</p>
+        </div>
+        <!-- Columna 3: Follow Us -->
+        <div class="contact-info"> 
+            <h3>Follow Us</h3>
+            <div class="social-media">
+                <a href="https://www.facebook.com" target="_blank"><img src="../images/socialmedia/facebook.jpg" alt="Facebook"></a>
+                <a href="https://www.twitter.com" target="_blank"><img src="../images/socialmedia/twitter.png" alt="Twitter"></a>
+                <a href="https://www.instagram.com" target="_blank"><img src="../images/socialmedia/instagram.jpg" alt="Instagram"></a>
+                <a href="https://www.pinterest.com" target="_blank"><img src="../images/socialmedia/pinterest.jpg" alt="Pinterest"></a>
+                <a href="https://www.youtube.com" target="_blank"><img src="../images/socialmedia/youtube.jpg" alt="YouTube"></a>
+            </div>
+        </div>
+    </footer>
+    <div class="footer-line"></div>
+    <p class="footer-copyright">&copy; Copyright © 2024 Marketing CRM. All rights reserved.</p>
+    <script src="/js/utilities.js" type="module"></script>
+    <script src="/js/search.js" type="module"defer></script>
+</body>
+</html>

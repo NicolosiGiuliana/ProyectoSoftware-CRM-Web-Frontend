@@ -1,0 +1,753 @@
+.header-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px;
+}
+
+.my-projects-title {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.new-button {
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  border: none;
+  border-radius: var(--button-radius);
+  color: var(--text-color);
+  font-size: var(--font-size);
+  padding: var(--padding) !important;
+  cursor: pointer;
+  box-shadow: 0 4px 6px var(--boxshadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-weight: var(--font-weight);
+  max-width: 250px; 
+  width: 300px;
+  max-width: 400px; 
+  min-width: 250px;
+}
+
+.new-button:hover {
+  box-shadow: 0 6px 8px var(--boxshadowharder);
+  background: linear-gradient(to right, var(--gradient-start-hover), var(--gradient-end-hover));
+  transform: scale(1.05); 
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px !important;
+  margin: 0 auto;
+  align-items: flex-end; 
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 0 !important; 
+}
+
+.filter-size-container {
+  display: flex;
+  align-items: center; 
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-size-container .filter input {
+  width: 180px; 
+}
+
+.project-name-filter {
+  margin-left: 20px !important; 
+  margin-right: 20px !important;
+}
+
+#projectNameInput {
+  margin-right: 0px; 
+  width: 290px;
+}
+
+#size{
+  margin-right: 0px; 
+  width: 150px;
+}
+
+.filter client-name-filter{
+  margin-right: 0px; 
+  width: 200px;
+  margin-left: 40px;
+}
+
+.filter label {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.filter input,
+.filter select {
+  font-size: 1.1rem;
+  padding: 10px;
+  border-radius: var(--input-border-radius);
+  border: 1px solid var(--select-border);
+  width: 90%;
+}
+
+select {
+  appearance: none; /* Hide default arrow */
+  background: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6"%3E%3Cpath fill="%23000" d="M0 0l5 6 5-6z"/%3E%3C/svg%3E') no-repeat right 10px center;
+  background-size: 12px 12px;
+}
+
+input[type="text"],
+input[type="number"] {
+  appearance: none; 
+  background: none; 
+}
+
+.instructions {
+    font-size: 0.9rem;
+    color: var(--instruction);
+    margin-top: 5px;
+}
+
+.clean-filters-button {
+  padding: 10px 15px;
+  background: var(--text-color); 
+  color: var(--gradient-end);
+  border: 2px solid var(--gradient-end);
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-left: 20px;
+  margin-right: 10px;
+}
+
+.clean-filters-button:hover {
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  color: var(--text-color);
+}
+
+.search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  margin-top: 0;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  margin-right: 20px;
+}
+
+.search-button:hover {
+  background: linear-gradient(to right, var(--gradient-start-hover), var(--gradient-end-hover));
+  transform: scale(1.05);
+}
+
+.project-card {
+  border: 2px solid var(--project-card); 
+  border-radius: 12px; 
+  overflow: hidden; 
+  box-shadow: 0 4px 6px var(--boxshadow); 
+  margin: 10px;
+  padding: 20px;
+  width: calc(25% - 20px); 
+  box-sizing: border-box; 
+  display: inline-block;
+  vertical-align: top; 
+  background-color: var(--text-color); 
+  transition: transform 0.2s ease; 
+}
+
+.project-card:hover {
+  transform: scale(1.02); 
+}
+
+.project-card h3 {
+  font-size: 1.5em;
+  margin: 0;
+  font-family: 'Montserrat', sans-serif; 
+}
+
+.project-card p {
+  margin: 5px 0;
+  font-size: 1rem;
+  color: var(--label);
+  display: flex; 
+  align-items: center; 
+  gap: 5px; 
+}
+
+.project-card button {
+  display: flex; 
+  align-items: center;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  color: var(--text-color);
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 8px; 
+  font-family: 'Montserrat', sans-serif;
+  transition: background 0.2s ease, transform 0.2s ease; 
+  max-width: 150px; 
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.project-card button:hover {
+  transform: scale(1.05); 
+  background: linear-gradient(to right, var(--gradient-start-hover), var(--gradient-end-hover));
+}
+
+.button-container { /*Project card*/
+  display: grid; /* Usamos Grid para organizar los botones en un renglón de 2x2 */
+  grid-template-columns: repeat(2, 1fr); /* Dos botones por fila con igual ancho */
+  row-gap: 5px !important; 
+  column-gap: 10px !important; 
+  justify-content: center;
+  align-items: center; 
+}
+
+.task-button,
+.loginteractions-button,
+.interactions-button {
+  font-size: 14px; 
+  border-radius: 5px; 
+  background-color: linear-gradient(to right, var(--gradient-start-hover), var(--gradient-end-hover));
+  color: var(--text-color); 
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.project-card button span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+}
+
+.task-icon,
+.edit-icon,
+.interactions-icon {
+    width: 16px;  
+    height: 16px;
+    object-fit: contain;
+    margin-right: 4px; 
+}
+
+.icon {
+  width: 30px;  
+  height: 30px;
+  object-fit: contain;
+}
+
+.modal {
+  display: none; /* Ocultamos el modal */
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); 
+  overflow: auto;
+  justify-content: center;
+}
+
+.modal-content {
+  background-color: var(--text-color);
+  margin: 10% auto;
+  padding: 20px;
+  border: 1px solid var(--instruction-color);
+  width: 80%;
+  max-width: 550px;
+  box-shadow: 0 4px 8px var(--boxshadow);
+  border-radius: 10px;
+  display: flex; 
+  flex-direction: column; 
+  text-align: left; 
+}
+
+.close {
+  background: var(--shadowred) !important;
+  color: var(--warning);
+  cursor: pointer; 
+  text-align: center; 
+}
+
+.close:hover {
+  background: var(--warning-button)!important;
+  color: var(--text-color);
+  cursor: pointer;
+  transform: none; 
+}
+
+.modal-content > .button-container2 {
+  display: flex;
+  justify-content: center; 
+  width: 100%;
+}
+
+.modal-content-client { /*cliente*/
+  background-color: var(--page);
+  margin: 10% auto;
+  padding: 10px;
+  border: 1px solid var(--instruction-color);
+  width: auto;
+  height: auto;
+  max-width: 500px;
+  box-shadow: 0 4px 8px var(--boxshadow);
+  border-radius: 10px;
+  flex-direction: column; 
+  gap: 20px;
+  text-align: left; 
+}
+ 
+.modal-box {
+  background: linear-gradient(to right,var(--gradient-start-disabled),var(--gradient-end-disabled)); 
+  padding: 10px;
+  border-radius: 6px; 
+  margin-top: 5px;
+  margin-left: auto; 
+  margin-right: auto; 
+  text-align: left; 
+  position: relative; 
+  flex-direction: column; 
+}
+
+.modal-box p {
+  text-align: center;
+}
+
+.client-info {
+  font-size: 1rem;
+  color: var(--label);
+  display: flex; /* Organiza el contenido en fila */
+  align-items: center; 
+  gap: 5px;
+  white-space: normal; 
+  margin-bottom: 10px; 
+  white-space: nowrap
+}
+
+.client-name {
+  overflow: hidden; 
+  text-overflow: unset; 
+  display: inline-block; /* Sola línea */
+  vertical-align: middle; 
+  margin: 0;
+}
+
+.client-info .client-button {
+  padding: 0;
+  background-color: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  line-height: 0; 
+  position: relative; 
+  bottom: 4px;
+}
+
+.client-info .client-button:hover {
+  transform: scale(1.05);
+  background-color: linear-gradient(to right, var(--gradient-start-hover), var(--gradient-end-hover));
+}
+
+.client-button img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  margin: 0;
+}
+
+.task-item { /* Contenedor de cada tarea */
+  display: flex;
+  justify-content: space-between;
+  align-items: center; 
+  background: linear-gradient(to right, var(--gradient-end-disabled), var(--gradient-start-disabled));
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin: 10px 0; 
+  box-shadow: 0 2px 4px var(--boxshadow);
+  position: relative; 
+}
+
+.task-item:nth-child(even) {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center; 
+  background: linear-gradient(to right, var(--gradient-start-disabled), var(--gradient-end-disabled));
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin: 10px 0; 
+  box-shadow: 0 2px 4px var(--boxshadow);
+  position: relative; 
+}
+
+.task-item div {
+  flex: 1; 
+  line-height: 1.5; 
+  font-size: 0.9rem;
+  color: var(--negro-tono);
+}
+
+.task-item img.edit-icon {
+  width: 16px;
+  height: 16px;
+}
+
+#taskDetails {
+  margin-top: 20px; 
+  display: flex;
+  flex-direction: column; 
+  gap: 15px;
+}
+
+.task-item {
+  margin: 0; 
+}
+
+.filter-btn {
+  background: var(--page) !important;
+  color: var(--button-background);
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background: var(--page) !important;
+  color: var(--button-background);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.modal-content-interactions { /*interacciones*/
+  background-color: var(--page);
+  margin: 5% auto; 
+  border: 1px solid var(--instruction-color);
+  width: 90%; 
+  max-width: 1200px;
+  box-shadow: 0 4px 8px var(--boxshadow);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column; 
+  gap: 10px;
+  text-align: left;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.interaction-container {
+  display: flex; /* Flex para distribuir columnas */
+  flex-wrap: nowrap; 
+  width: 100%;
+  overflow-x: auto;
+  justify-content: center;
+  overflow-x: auto;
+  min-height: 100%;
+}
+
+.interaction-column {
+  flex: 0 0 20%; /* Cada columna ,25% */
+  max-width: 25%;
+  background-color: var(--border-spinner);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px var(--boxshadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: auto;
+  margin: 0 auto;
+  height: auto;
+}
+
+.interaction-column h3 {
+  text-align: center;
+  padding: 5px;
+  border-radius: 8px;
+  background: linear-gradient(to right, var(--orange), var(--pink));
+  color: var(--page);
+  font-size: 1em;
+}
+
+.interaction-item {
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background-color: var(--page);
+  box-shadow: 0 2px 5px var(--boxshadowharder);
+  word-wrap: break-word; /* Palabras largas se dividen */
+  white-space: normal
+}
+
+.interaction-item:nth-child(even) {
+  background-color: var(--grey);
+}
+
+.modal-content-interactions h2 {
+  text-align: center;
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+#notes { /* interacción*/
+  width: 100%; 
+  max-width: none; 
+  height: 150px; 
+  box-sizing: border-box; 
+  padding: var(--select-padding);
+  margin-top: 5px;
+  border-radius: var(--input-border-radius);
+  border: 1px solid var(--input-border);
+  background-color: var(--input-background);
+}
+
+.form-group.full-width {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%; 
+}
+
+.form-row {/* Filas del formulario */
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 20px;
+  align-items: center;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-right: 15px;
+  min-width: 0;
+}
+
+.form-group:last-child {
+  margin-right: 0;
+}
+
+#clientInfoContent, /* Alineación del contenido de los detalles (task, client, interaction) */
+#interactionDetails {
+  text-align: left; 
+  margin: 0; 
+  padding: 10px; 
+  line-height: 1.6;
+}
+
+.modal-content h2 {
+  text-align: center; 
+  padding: 0;
+}
+
+.button-container2 {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.task-form-select { /*create task*/
+  width: 100% !important; 
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid var(--select-border);
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  box-sizing: border-box;
+  max-width: none; 
+}
+
+.hidden { /*Formulario de project*/
+  display: none;
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.2); 
+  z-index: 5;
+}
+
+#createProjectContainer {
+  position: relative;
+  margin: 20px auto;
+  background: var(--text-color);
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px var(--boxshadow);
+  padding: 20px;
+  max-width: 600px;
+  z-index: 10;
+}
+
+#createProjectContainer .header {
+  background: linear-gradient(to right,var(--gradient-start), var(--gradient-end)); 
+  padding: 10px;
+  border-radius: 10px 10px 0 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.single-row {/*Project name*/
+  display: flex;
+  flex-direction: column;  
+  align-items: center;   
+  gap: 5px;              
+}
+
+.projectname-input {
+  width: 100%;             
+  padding: 10px;          
+  font-size: 14px;       
+  border: 1px solid var(--select-border); 
+  border-radius: 4px;  
+}
+
+#nameWarning {
+  color: red;           
+  font-size: 16px;     
+  margin-top: 5px;       
+  width: 100%;      
+  display: block;        
+  text-align: left;    
+  text-align: center;
+}
+
+.double-row {
+  justify-content: space-between;
+}
+
+label { /* Elementos del formulario */
+  font-family: 'Montserrat', sans-serif;
+  font-weight: bold;
+}
+
+.center-label {
+  text-align: center;
+  display: block;
+}
+
+.instruction-size {
+  font-size: 14px; 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%; 
+  margin-bottom: 0%;
+}
+
+.double-row .form-group { /* Filas dobles */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-right: 10px;
+}
+
+.double-row .form-group:last-child {
+  margin-right: 0;
+}
+
+.create {
+  width: 100%; 
+}
+
+.createProjectButton:hover,
+.saveTaskChanges:hover,
+.createProjectButton:hover,
+.closeClientsInfoBtn:hover,
+.createTaskBtn:hover,
+.logIntButton:hover,
+.edittasks-button:hover{
+  background: linear-gradient(to right, var(--gradient-start-hover), var(--gradient-end-hover));
+}
+
+.saveTask{
+  display:none;
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  gap: 10px; 
+  margin: 10px;
+}
+
+.pagination-container button {
+  padding: 8px 16px; 
+  font-size: 1rem;
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+  color: var(--text-color);
+  border: none;
+  border-radius: var(--input-border-radius);
+  cursor: pointer;
+  font-weight: var(--font-weight);
+  height: auto;
+  width: auto; 
+}
+
+.pagination-container button {
+  font-family: 'Montserrat', sans-serif; 
+  display: inline-block;
+  text-align: center;
+  line-height: 1.2; 
+}
+
+.pagination-container button:hover {
+  background: linear-gradient(to right, var(--gradient-start-hover), var(--gradient-end-hover));
+}
+
+#currentPage { /* Estilo para el texto "Page 1" */
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+button:disabled {
+  cursor: not-allowed;  
+  background-color: linear-gradient(to right, var(--gradient-start-disabled), var(--gradient-end-disabled)) !important;
+  color: var(--page-gris); 
+}
+
+#taskFilters {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--select-border);
+  background-color: var(--grey);
+  color: var(--negro);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.filter-btn.active {
+  color: var(--gradient-end);
+  border-color: var(--gradient-end);
+}
+
+.filter-btn:hover {
+  background-color: var(--project-card);
+  text-decoration: underline;
+}
